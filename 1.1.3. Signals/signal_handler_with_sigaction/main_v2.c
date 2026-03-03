@@ -1,3 +1,5 @@
+// main_v2.c
+
 #include <signal.h>
 #include <string.h>
 #include <unistd.h>
@@ -8,6 +10,7 @@ typedef enum ShutdownMode {
   SHUTDOWN_FAST
 } ShutdownMode;
 
+// The prefix 'g_' is used for global variables.
 static volatile sig_atomic_t g_shutdown_requested = 0;
 static volatile sig_atomic_t g_shutdown_mode        = SHUTDOWN_NONE;
 static volatile sig_atomic_t g_received_signal      = 0;
